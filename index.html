@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a0d17" />
+  <title>به بهونه تولدت، دالیا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       متغیرهای اصلی و پالت رنگی (Romantic Birthday Palette)
+       ========================================================================== */
+    :root {
+      --burgundy-deep: #260b14;
+      --burgundy-mid: #4a1525;
+      --burgundy-soft: #6b2137;
+      --dusty-rose: #c98591;
+      --soft-pink: #f3cdd5;
+      --cream: #fbf5ee;
+      --cream-dim: rgba(251, 245, 238, 0.84);
+      --champagne: #e8cfa0;
+      --champagne-soft: rgba(232, 207, 160, 0.25);
+
+      --glass-bg: rgba(255, 245, 240, 0.08);
+      --glass-border: rgba(232, 207, 160, 0.24);
+      --glass-shadow: 0 20px 50px rgba(15, 3, 8, 0.48);
+
+      --font-body: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+
+      --transition-smooth: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       پایه، ریست و اسکرول‌بار اختصاصی ویندوز
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 207, 160, 0.35) #1d070f;
+    }
+
+    /* اسکرول‌بار ظریف در مرورگرهای ویندوز (Chrome و Edge) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1d070f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 207, 160, 0.32);
+      border-radius: 999px;
+      border: 2px solid #1d070f;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(232, 207, 160, 0.55);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--burgundy-deep);
+      color: var(--cream);
+      line-height: 1.85;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* پس‌زمینه گرادیانی ثابت و کاملاً سازگار با ویندوز، iOS و Android */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(133, 41, 69, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(92, 26, 47, 0.55) 0%, transparent 50%),
+        radial-gradient(circle at 50% 35%, var(--burgundy-mid) 0%, var(--burgundy-deep) 100%);
+      pointer-events: none;
+    }
+
+    /* هاله نور نرم دنبال‌کننده ماوس (فقط روی لپ‌تاپ/دسکتاپ) */
+    .cursor-glow {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(232, 207, 160, 0.08) 0%, rgba(201, 133, 145, 0.04) 40%, transparent 70%);
+      transform: translate3d(-999px, -999px, 0);
+      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-glow {
+        display: block;
+      }
+    }
+
+    button,
+    a,
+    .flip-card {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #ambient-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #confetti-canvas {
+      z-index: 130;
+    }
+
+    #floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear forwards;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 8px rgba(243, 205, 213, 0.35));
+    }
+
+    .floating-heart svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      80% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translate3d(var(--drift, 30px), -112vh, 0) rotate(18deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1020px);
+      margin-inline: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass-card {
+        background: rgba(58, 17, 31, 0.88);
+      }
+    }
+
+    /* ==========================================================================
+       نوار پیشرفت مطالعه و منوی شناور مینیمال
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 95;
+      background: linear-gradient(90deg, var(--dusty-rose), var(--champagne), var(--soft-pink));
+      box-shadow: 0 0 12px rgba(232, 207, 160, 0.65);
+      transition: width 0.12s linear;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      position: fixed;
+      top: max(0.85rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.32rem;
+      border-radius: var(--radius-pill);
+      background: rgba(38, 11, 20, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(232, 207, 160, 0.24);
+      box-shadow: 0 12px 35px rgba(10, 2, 6, 0.45);
+      max-width: calc(100vw - 1.5rem);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .floating-nav.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .nav-link {
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.42rem 0.72rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover {
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link.active {
+      color: var(--burgundy-deep);
+      background: linear-gradient(135deg, var(--champagne) 0%, #d4ab73 100%);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       دکمه‌ها (استاندارد لمس موبایل >= 44px)
+       ========================================================================== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--champagne) 0%, #d4ab73 100%);
+      color: var(--burgundy-deep);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 10px 25px rgba(232, 207, 160, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(232, 207, 160, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.7rem 1.45rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--champagne);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       صفحه ورود با رمز عبور (شفاف برای نمایش قلب‌ها + یک آیکون چشم در همه مرورگرها)
+       ========================================================================== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      padding:
+        max(1.25rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(1.25rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: transparent;
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .lock-screen.unlocking {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      margin: auto;
+      width: min(100%, 420px);
+      padding: clamp(1.85rem, 5vw, 2.7rem) clamp(1.3rem, 4vw, 2.1rem);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      background: rgba(38, 11, 20, 0.46);
+    }
+
+    .rose-emblem {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      color: var(--champagne);
+      animation: gentlePulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .lock-title {
+      font-size: clamp(1.32rem, 4.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.65rem;
+    }
+
+    .lock-subtitle {
+      font-size: clamp(0.88rem, 3vw, 0.95rem);
+      color: var(--cream-dim);
+      margin-bottom: 1.65rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.85rem 3.2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(232, 207, 160, 0.32);
+      background: rgba(22, 5, 11, 0.52);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 1.2rem;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      text-align: center;
+      direction: ltr;
+      transition: var(--transition-smooth);
+    }
+
+    /* غیرفعال کردن آیکون چشم پیش‌فرض مرورگرهای ویندوز و موبایل */
+    .input-wrapper input::-ms-reveal,
+    .input-wrapper input::-ms-clear {
+      display: none !important;
+      width: 0;
+      height: 0;
+    }
+
+    .input-wrapper input::-webkit-credentials-auto-fill-button,
+    .input-wrapper input::-webkit-contacts-auto-fill-button {
+      visibility: hidden;
+      display: none !important;
+      pointer-events: none;
+    }
+
+    .input-wrapper input::placeholder {
+      color: rgba(251, 245, 238, 0.36);
+      letter-spacing: 0.24em;
+    }
+
+    .input-wrapper input:focus {
+      outline: none;
+      border-color: var(--champagne);
+      box-shadow: 0 0 0 4px rgba(232, 207, 160, 0.14);
+    }
+
+    .toggle-vis-btn {
+      position: absolute;
+      left: 0.35rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      color: var(--cream-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease;
+    }
+
+    .toggle-vis-btn:hover {
+      color: var(--champagne);
+    }
+
+    .error-message {
+      min-height: 1.6rem;
+      margin-top: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--soft-pink);
+      line-height: 1.65;
+    }
+
+    .shake {
+      animation: shakeX 0.4s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .lock-hint {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(232, 207, 160, 0.7);
+    }
+
+    /* ==========================================================================
+       بخش‌ها و انیمیشن اسکرول
+       ========================================================================== */
+    .main-content {
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+    }
+
+    .section {
+      padding: clamp(3.6rem, 8vw, 5.6rem) 0;
+      position: relative;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto clamp(2rem, 5vw, 3rem);
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--champagne-soft);
+      background: rgba(232, 207, 160, 0.08);
+      color: var(--champagne);
+      font-size: 0.82rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4.5vw, 2.3rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.45;
+    }
+
+    .section-desc {
+      margin-top: 0.75rem;
+      color: var(--cream-dim);
+      font-size: clamp(0.9rem, 2.5vw, 0.98rem);
+    }
+
+    /* جداکننده تزئینی ظریف بین بخش‌ها */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      max-width: 240px;
+      margin: 0 auto;
+      color: rgba(232, 207, 160, 0.4);
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 207, 160, 0.35), transparent);
+    }
+
+    /* ==========================================================================
+       بخش اول: خوش‌آمدگویی (Hero)
+       ========================================================================== */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem 0;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 5.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--cream);
+      min-height: 3.1em;
+      margin: 0.4rem auto 1.2rem;
+      max-width: 780px;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      text-wrap: balance;
+    }
+
+    .cursor {
+      color: var(--champagne);
+      animation: blink 0.9s infinite;
+      font-weight: 300;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2.8vw, 1.18rem);
+      color: var(--cream-dim);
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(232, 207, 160, 0.4);
+      display: flex;
+      justify-content: center;
+      padding-top: 7px;
+    }
+
+    .scroll-indicator span {
+      width: 4px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--champagne);
+      animation: scrollDown 1.8s infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(13px); }
+    }
+
+    /* ==========================================================================
+       بخش یادآوری روزانه به بهونه تولدت
+       ========================================================================== */
+    .daily-card {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.2rem) clamp(1.35rem, 4.5vw, 2.8rem);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(232, 207, 160, 0.11) 0%, rgba(107, 33, 55, 0.35) 55%, rgba(38, 11, 20, 0.55) 100%);
+      border: 1px solid rgba(232, 207, 160, 0.34);
+    }
+
+    .daily-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .daily-date-pill,
+    .daily-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.83rem;
+    }
+
+    .daily-date-pill {
+      background: rgba(232, 207, 160, 0.14);
+      color: var(--champagne);
+      border: 1px solid rgba(232, 207, 160, 0.28);
+    }
+
+    .daily-tag-pill {
+      background: rgba(243, 205, 213, 0.12);
+      color: var(--soft-pink);
+      border: 1px solid rgba(243, 205, 213, 0.22);
+    }
+
+    .daily-message-text {
+      font-size: clamp(1.08rem, 3vw, 1.38rem);
+      font-weight: 500;
+      line-height: 2.05;
+      color: var(--cream);
+      margin: 0 auto 1.4rem;
+      max-width: 620px;
+      min-height: 4.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .daily-message-text.switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .daily-footnote {
+      font-size: 0.86rem;
+      color: var(--cream-dim);
+      margin-bottom: 1.7rem;
+      opacity: 0.88;
+    }
+
+    .daily-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       بخش دوم: پاکت مُهر و موم شده + آرشیو نامه‌ها و کاغذ نامه واقعی
+       ========================================================================== */
+    .letter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      max-width: 760px;
+      margin: 0 auto 1.6rem;
+    }
+
+    .letter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 42px;
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream-dim);
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .letter-tab:hover {
+      border-color: var(--champagne);
+      color: var(--cream);
+    }
+
+    .letter-tab.active {
+      background: linear-gradient(135deg, var(--champagne) 0%, #d4ab73 100%);
+      color: var(--burgundy-deep);
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(232, 207, 160, 0.22);
+    }
+
+    .letter-upcoming-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px dashed rgba(232, 207, 160, 0.28);
+      color: rgba(232, 207, 160, 0.72);
+      font-size: 0.82rem;
+    }
+
+    /* پاکت مُهر مومی قبل از باز شدن نامه */
+    .envelope-cover {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.4rem, 4.5vw, 3rem);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(107, 33, 55, 0.52) 0%, rgba(45, 13, 24, 0.82) 100%);
+      border: 1px solid rgba(232, 207, 160, 0.35);
+      box-shadow: var(--glass-shadow);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-cover::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(232, 207, 160, 0.16);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .envelope-cover.opening {
+      opacity: 0;
+      transform: scale(0.97) translateY(-8px);
+    }
+
+    .wax-seal-btn {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 207, 160, 0.6);
+      background: radial-gradient(circle at 35% 30%, #9c2b47 0%, #66162b 65%, #460d1c 100%);
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 12px 30px rgba(10, 2, 6, 0.55),
+        inset 0 2px 6px rgba(255, 228, 205, 0.25);
+      transition: var(--transition-smooth);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 16px 35px rgba(232, 207, 160, 0.22),
+        inset 0 2px 8px rgba(255, 228, 205, 0.35);
+    }
+
+    .envelope-title {
+      font-size: clamp(1.2rem, 3.6vw, 1.5rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.55rem;
+    }
+
+    .envelope-sub {
+      font-size: 0.94rem;
+      color: var(--cream-dim);
+      margin-bottom: 1.7rem;
+    }
+
+    /* کاغذ نامه واقعی */
+    .letter-paper {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(1.9rem, 5vw, 3.8rem) clamp(1.35rem, 4.5vw, 3.5rem);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at top left, rgba(232, 207, 160, 0.22), transparent 45%),
+        linear-gradient(180deg, #fcf6ef 0%, #f5e9de 100%);
+      color: #361922;
+      box-shadow:
+        0 30px 70px rgba(10, 2, 6, 0.55),
+        inset 0 0 0 1px rgba(201, 133, 145, 0.35);
+      border: 1px solid rgba(232, 207, 160, 0.65);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .letter-paper.switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .letter-paper.unfolding {
+      animation: unfoldPaper 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unfoldPaper {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(107, 33, 55, 0.22);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .letter-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(107, 33, 55, 0.12);
+    }
+
+    .letter-meta-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .letter-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--burgundy-mid);
+      background: rgba(107, 33, 55, 0.08);
+      padding: 0.15rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .letter-date {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--burgundy-soft);
+      opacity: 0.88;
+    }
+
+    .letter-stamp {
+      color: var(--burgundy-soft);
+      opacity: 0.75;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .letter-greeting {
+      font-size: clamp(1.15rem, 3.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--burgundy-mid);
+      margin-bottom: 1.3rem;
+    }
+
+    .letter-body p {
+      font-size: clamp(0.95rem, 2.6vw, 1.04rem);
+      line-height: 2.08;
+      margin-bottom: 1.25rem;
+      text-align: right;
+    }
+
+    .letter-signature {
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(107, 33, 55, 0.1);
+      display: flex;
+      justify-content: flex-end;
+      color: var(--burgundy-mid);
+    }
+
+    .letter-signature strong {
+      font-size: clamp(0.95rem, 2.8vw, 1.08rem);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       بخش سوم: کارت‌های تعاملی (بهینه‌سازی کامل سه‌بعدی برای Safari، Chrome و Edge)
+       ========================================================================== */
+    .cards-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      padding: 0.3rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(232, 207, 160, 0.22);
+      color: var(--champagne);
+      font-size: 0.82rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      height: 280px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      padding: 1.55rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* بدون backdrop-filter روی فرزند 3D تا در iOS Safari و Edge هرگز گلیچ رخ ندهد */
+    .flip-card-front {
+      transform: rotateY(0deg) translateZ(1px);
+      background: linear-gradient(150deg, rgba(110, 36, 60, 0.56) 0%, rgba(44, 13, 24, 0.82) 100%);
+      border: 1px solid rgba(232, 207, 160, 0.26);
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.3s ease;
+    }
+
+    .flip-card:hover .flip-card-front {
+      border-color: rgba(232, 207, 160, 0.58);
+    }
+
+    .flip-card.seen .card-number::after {
+      content: " ✓";
+      color: var(--champagne);
+    }
+
+    .card-number {
+      font-size: 0.88rem;
+      color: var(--champagne);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-front-title {
+      font-size: clamp(1.1rem, 3.2vw, 1.2rem);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+    }
+
+    .card-hint,
+    .card-back-hint {
+      font-size: 0.78rem;
+      color: var(--soft-pink);
+      opacity: 0.84;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg) translateZ(1px);
+      background: linear-gradient(145deg, rgba(107, 33, 55, 0.97) 0%, rgba(52, 15, 28, 0.99) 100%);
+      border: 1px solid rgba(232, 207, 160, 0.48);
+      box-shadow: var(--glass-shadow);
+      justify-content: space-between;
+      gap: 0.6rem;
+      overflow-y: auto;
+    }
+
+    .flip-card-back h3 {
+      font-size: 1rem;
+      color: var(--champagne);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .flip-card-back p {
+      font-size: clamp(0.88rem, 2.5vw, 0.94rem);
+      line-height: 1.82;
+      color: var(--cream);
+    }
+
+    .cards-complete-note {
+      max-width: 600px;
+      margin: 2rem auto 0;
+      padding: 1.15rem 1.5rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: 0.94rem;
+      color: var(--champagne);
+      background: rgba(232, 207, 160, 0.08);
+      border: 1px solid rgba(232, 207, 160, 0.3);
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       بخش چهارم: آرزوها (Mobile-First Grid)
+       ========================================================================== */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .wish-item {
+      padding: 1.75rem 1.4rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: var(--transition-smooth);
+      min-width: 0;
+    }
+
+    .wish-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 207, 160, 0.45);
+    }
+
+    .wish-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(232, 207, 160, 0.12);
+      color: var(--champagne);
+      padding: 11px;
+    }
+
+    .wish-item h3 {
+      font-size: 1.08rem;
+      color: var(--cream);
+      margin-bottom: 0.55rem;
+    }
+
+    .wish-item p {
+      font-size: 0.92rem;
+      color: var(--cream-dim);
+      line-height: 1.8;
+    }
+
+    /* ==========================================================================
+       بخش پنجم: چیزی که هنوز در قلبم هست
+       ========================================================================== */
+    .heart-message-box {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      padding: clamp(2.2rem, 6vw, 4.2rem) clamp(1.3rem, 4.5vw, 3rem);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, rgba(201, 133, 145, 0.16), rgba(38, 11, 20, 0.48));
+      border: 1px solid rgba(232, 207, 160, 0.28);
+    }
+
+    .heart-quote {
+      margin: 1.5rem auto;
+      font-size: clamp(1.04rem, 3vw, 1.38rem);
+      line-height: 2.05;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .heart-subnote {
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: var(--soft-pink);
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       بخش ششم: پایان‌بندی (با قلب تعاملی)
+       ========================================================================== */
+    .ending-section {
+      padding: 4rem 0 calc(4.5rem + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .glowing-heart-btn {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .heart-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 205, 213, 0.45) 0%, transparent 70%);
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+
+    .beating-heart {
+      width: 54px;
+      height: 54px;
+      color: var(--soft-pink);
+      position: relative;
+      z-index: 2;
+      animation: heartBeat 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(243, 205, 213, 0.6));
+      transition: transform 0.25s ease;
+    }
+
+    .glowing-heart-btn:active .beating-heart {
+      transform: scale(0.92);
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.35); opacity: 0.95; }
+    }
+
+    .ending-whisper {
+      min-height: 1.7rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--champagne);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .ending-whisper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ending-message {
+      font-size: clamp(1.05rem, 3vw, 1.38rem);
+      line-height: 2.05;
+      color: var(--cream);
+      margin-bottom: 2.2rem;
+    }
+
+    /* ==========================================================================
+       نقاط شکست ریسپانسیو (Breakpoints)
+       ========================================================================== */
+    @media (max-width: 380px) {
+      .container {
+        width: calc(100% - 1.4rem);
+      }
+
+      .input-wrapper input {
+        font-size: 1.05rem;
+        letter-spacing: 0.2em;
+        text-indent: 0.2em;
+      }
+
+      .nav-link {
+        font-size: 0.72rem;
+        padding: 0.38rem 0.52rem;
+      }
+
+      .flip-card {
+        height: 300px;
+      }
+
+      .letter-paper::before {
+        inset: 8px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .nav-link {
+        font-size: 0.84rem;
+        padding: 0.46rem 0.95rem;
+      }
+
+      .cards-grid,
+      .wishes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+      }
+
+      .letter-body p {
+        text-align: justify;
+      }
+
+      .letter-paper::before {
+        inset: 14px;
+      }
+
+      .flip-card {
+        height: 275px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .cards-grid,
+      .wishes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .flip-card {
+        height: 270px;
+      }
+    }
+
+    @media (max-height: 640px) {
+      .scroll-indicator {
+        display: none;
+      }
+
+      .hero-section {
+        padding-top: 3.5rem;
+        padding-bottom: 3rem;
+      }
+    }
+
+    /* ==========================================================================
+       احترام به Reduced Motion
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هاله نور نرم دنبال‌کننده ماوس (فقط روی لپ‌تاپ/دسکتاپ) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- پس‌زمینه ذرات نورانی و قلب‌های شناور (فعال در صفحه لاگین و صفحه اصلی) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- صفحه ورود با رمز عبور -->
+  <section id="lock-screen" class="lock-screen" aria-label="ورود به صفحه اختصاصی">
+    <div class="lock-card glass-card">
+      <div class="rose-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 54C32 54 12 41.5 12 25.5C12 18.6 17.6 13 24.5 13C28.4 13 31.9 14.8 32 17.6C32.1 14.8 35.6 13 39.5 13C46.4 13 52 18.6 52 25.5C52 41.5 32 54 32 54Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 10V6M22 12L19 9M42 12L45 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1 class="lock-title">یک هدیه کوچک برای تو</h1>
+      <p class="lock-subtitle">
+        این فضا فقط برای یک نفر ساخته شده؛<br />
+        برای باز شدنش، رمز آشنای بینمون رو وارد کن.
+      </p>
+
+      <form id="login-form" class="login-form" autocomplete="off">
+        <label for="passcode" class="sr-only">رمز ورود</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="passcode"
+            inputmode="numeric"
+            placeholder="••••••"
+            maxlength="6"
+            autocomplete="new-password"
+            aria-describedby="error-message"
+          />
+          <button
+            type="button"
+            id="toggle-visibility"
+            class="toggle-vis-btn"
+            aria-label="نمایش رمز"
+            aria-pressed="false"
+            title="نمایش / مخفی کردن رمز"
+          >
+            <!-- آیکون چشم باز -->
+            <svg id="icon-eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <!-- آیکون چشم بسته -->
+            <svg id="icon-eye-closed" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" class="btn-primary">
+          <span>باز کردن نامه</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M11 6l-6 6 6 6"/>
+          </svg>
+        </button>
+      </form>
+
+      <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+      <p class="lock-hint">نکته: تاریخ مهمی که هیچ‌وقت از یادم نمیره.</p>
+    </div>
+  </section>
+
+  <!-- محتوای اصلی سایت (تا قبل از ورود صحیح مخفی می‌ماند) -->
+  <div id="main-content" class="main-content hidden" aria-hidden="true">
+    <!-- نوار پیشرفت مطالعه -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- منوی شناور مینیمال برای جابه‌جایی راحت روی موبایل و لپ‌تاپ -->
+    <nav id="floating-nav" class="floating-nav" aria-label="بخش‌های صفحه">
+      <a href="#daily-note" class="nav-link" data-section="daily-note">امروز</a>
+      <a href="#letter" class="nav-link" data-section="letter">نامه</a>
+      <a href="#secrets" class="nav-link" data-section="secrets">رازها</a>
+      <a href="#wishes" class="nav-link" data-section="wishes">آرزوها</a>
+      <a href="#heart" class="nav-link" data-section="heart">حرف دل</a>
+    </nav>
+
+    <main>
+      <!-- بخش اول: صفحه خوش‌آمدگویی -->
+      <header id="hero" class="section hero-section reveal">
+        <div class="container hero-container">
+          <span class="section-badge">به بهونه نزدیک شدن به تولدت</span>
+          <h1 class="hero-title">
+            <span id="typed-hero-title"></span><span class="cursor" aria-hidden="true">|</span>
+          </h1>
+          <p class="hero-subtitle">
+            می‌دونم هنوز تا روز تولدت مونده، اما دلم خواست از همین الان برات بنویسم؛
+            برای اینکه بدونی هر روز چقدر برام مهمی.
+          </p>
+          <a href="#daily-note" class="btn-primary hero-cta">
+            <span>شروع کنیم</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M6 13l6 6 6-6"/>
+            </svg>
+          </a>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+          <span></span>
+        </div>
+      </header>
+
+      <!-- بخش یادآوری روزانه به بهونه تولدت -->
+      <section id="daily-note" class="section daily-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">به بهونه تولدت، برای هر روز</span>
+            <h2 class="section-title">یادآوری امروز برای تو</h2>
+            <p class="section-desc">
+              ارزش تو برای من فقط محدود به روز تولدت نیست؛ هر روز که به این صفحه سر بزنی، یه یادآوری تازه منتظرته.
+            </p>
+          </div>
+
+          <div class="daily-card glass-card">
+            <div class="daily-meta">
+              <span id="daily-date" class="daily-date-pill"></span>
+              <span id="daily-status" class="daily-tag-pill">پیام امروز</span>
+            </div>
+
+            <p id="daily-message" class="daily-message-text" aria-live="polite"></p>
+
+            <p class="daily-footnote">
+              فردا دوباره سر بزنی، یه یادآوری جدید دیگه اینجا برات باز می‌شه.
+            </p>
+
+            <div class="daily-actions">
+              <button type="button" id="next-daily-btn" class="btn-secondary">
+                <span>یه یادآوری دیگه بخونم</span>
+              </button>
+              <button type="button" id="today-daily-btn" class="btn-secondary hidden">
+                <span>برگشت به پیام امروز</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M12 21s-7-4.6-7-10.2C5 7.6 7.5 5 10.5 5c1.7 0 3.2.9 4 2.2.8-1.3 2.3-2.2 4-2.2 3 0 5.5 2.6 5.5 5.8C24 16.4 17 21 17 21h-5z" transform="scale(0.85) translate(2,2)"/>
+        </svg>
+      </div>
+
+      <!-- بخش دوم: نامه‌هایی از طرف من (پاکت مُهر مومی + آرشیو نامه‌ها) -->
+      <section id="letter" class="section letter-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">از ته دلم</span>
+            <h2 class="section-title">نامه‌ای از طرف من</h2>
+            <p class="section-desc">
+              قراره به بهونه تولدت، هر چند وقت یک‌بار یه نامه تازه اینجا برات بذارم.
+            </p>
+          </div>
+
+          <!-- تب‌های انتخاب نامه‌ها -->
+          <div id="letter-tabs" class="letter-tabs" role="tablist" aria-label="آرشیو نامه‌ها"></div>
+
+          <!-- پاکت مُهر مومی (قبل از باز کردن نامه) -->
+          <div id="envelope-cover" class="envelope-cover">
+            <button
+              type="button"
+              id="open-envelope-seal"
+              class="wax-seal-btn"
+              aria-label="باز کردن پاکت نامه"
+            >
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="currentColor">
+                <path d="M20 32C20 32 9 25 9 16.5C9 12.6 12.1 9.5 16 9.5C18.2 9.5 19.6 10.7 20 12C20.4 10.7 21.8 9.5 24 9.5C27.9 9.5 31 12.6 31 16.5C31 25 20 32 20 32Z"/>
+              </svg>
+            </button>
+            <h3 id="envelope-title" class="envelope-title">نامه اول · ۸ دی ۱۴۰۵</h3>
+            <p class="envelope-sub">یک نامه صادقانه و بی‌عجله، خطاب به دالیا</p>
+            <button type="button" id="open-envelope-btn" class="btn-primary">
+              <span>باز کردن پاکت نامه</span>
+            </button>
+          </div>
+
+          <!-- کاغذ نامه واقعی -->
+          <article id="letter-paper" class="letter-paper hidden" aria-live="polite">
+            <div class="letter-meta-row">
+              <div class="letter-meta-info">
+                <span id="letter-label" class="letter-label"></span>
+                <span id="letter-date" class="letter-date"></span>
+              </div>
+              <div class="letter-stamp" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="20" cy="20" r="17" stroke-dasharray="3 3"/>
+                  <path d="M20 26C20 26 12 21 12 15.5C12 13 14 11 16.5 11C18.2 11 19.6 12 20 13.3C20.4 12 21.8 11 23.5 11C26 11 28 13 28 15.5C28 21 20 26 20 26Z"/>
+                </svg>
+              </div>
+            </div>
+
+            <p id="letter-greeting" class="letter-greeting"></p>
+            <div id="letter-body" class="letter-body"></div>
+
+            <div class="letter-signature">
+              <strong id="letter-signature"></strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- بخش سوم: چیزهایی که شاید ندونی -->
+      <section id="secrets" class="section secrets-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">روی هر کارت بزن</span>
+            <h2 class="section-title">چیزهایی که شاید ندونی</h2>
+            <p class="section-desc">پنج تا حرف که توی دلم بوده و شاید هیچ‌وقت کامل بهت نگفته باشم.</p>
+            <div id="cards-progress" class="cards-progress" aria-live="polite">۰ از ۵ کارت خونده شده</div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="flip-card" data-card-id="1" role="button" tabindex="0" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-number">۰۱</span>
+                  <h3 class="card-front-title">چقدر برام مهمی</h3>
+                  <span class="card-hint">برای خوندن لمس کن</span>
+                </div>
+                <div class="flip-card-back">
+                  <h3>چقدر برام مهمی</h3>
+                  <p>
+                    برام انقدر مهمی که حتی وقتی از هم دوریم یا ساکتیم، حال خوب و آرامش تو
+                    هنوزم یکی از اولین چیزهایی هست که برام اهمیت داره و براش دعا می‌کنم.
+                  </p>
+                  <span class="card-back-hint">برای بستن دوباره بزن</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-card-id="2" role="button" tabindex="0" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-number">۰۲</span>
+                  <h3 class="card-front-title">چرا حضورت خاصه</h3>
+                  <span class="card-hint">برای خوندن لمس کن</span>
+                </div>
+                <div class="flip-card-back">
+                  <h3>چرا حضورت خاصه</h3>
+                  <p>
+                    چون کنار تو لازم نیست نقاب بزنم یا نقش بازی کنم. حضور تو یه جنس آرامش
+                    داره که خیلی کم پیدا می‌شه؛ یه حس امنیت و صداقت که فقط با خود تو تجربه کردم.
+                  </p>
+                  <span class="card-back-hint">برای بستن دوباره بزن</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-card-id="3" role="button" tabindex="0" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-number">۰۳</span>
+                  <h3 class="card-front-title">بابت چه چیزهایی ازت ممنونم</h3>
+                  <span class="card-hint">برای خوندن لمس کن</span>
+                </div>
+                <div class="flip-card-back">
+                  <h3>بابت چه چیزهایی ازت ممنونم</h3>
+                  <p>
+                    ممنونم بابت وقتایی که به حرفام گوش دادی، بابت لبخندهایی که به روزهای
+                    سختم پاشیدی، و بابت اینکه با تمام وجودت به من یاد دادی مهربونی واقعی یعنی چی.
+                  </p>
+                  <span class="card-back-hint">برای بستن دوباره بزن</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-card-id="4" role="button" tabindex="0" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-number">۰۴</span>
+                  <h3 class="card-front-title">چقدر دوستت دارم</h3>
+                  <span class="card-hint">برای خوندن لمس کن</span>
+                </div>
+                <div class="flip-card-back">
+                  <h3>چقدر دوستت دارم</h3>
+                  <p>
+                    اون‌قدر دوستت دارم که می‌تونم از غرورم بگذرم، گوش بدم و بیشتر یاد بگیرم.
+                    علاقم به تو یه هیجان لحظه‌ای نیست؛ یه احساس عمیق و واقعی‌یه که توی دلم مونده.
+                  </p>
+                  <span class="card-back-hint">برای بستن دوباره بزن</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-card-id="5" role="button" tabindex="0" aria-expanded="false">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <span class="card-number">۰۵</span>
+                  <h3 class="card-front-title">چقدر دلم برای لحظات خوبمون تنگ شده</h3>
+                  <span class="card-hint">برای خوندن لمس کن</span>
+                </div>
+                <div class="flip-card-back">
+                  <h3>دلتنگی برای لحظاتمون</h3>
+                  <p>
+                    دلم برای سادگی روزهای خوبمون تنگ شده؛ برای یه پیام بی‌هوا، یه خنده از ته دل
+                    و اینکه بدون هیچ فاصله‌ای از همه چیزایی که تو سرمونه حرف بزنیم.
+                  </p>
+                  <span class="card-back-hint">برای بستن دوباره بزن</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="cards-complete-note" class="cards-complete-note hidden">
+            ممنونم که برای خوندن هر پنج تاشون وقت گذاشتی، دالیا. هر کلمه‌ش واقعاً از ته دلم بود.
+          </p>
+        </div>
+      </section>
+
+      <!-- بخش چهارم: آرزوهای من برای تو -->
+      <section id="wishes" class="section wishes-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-badge">برای سال جدید عمرت</span>
+            <h2 class="section-title">آرزوهای من برای تو</h2>
+          </div>
+
+          <div class="wishes-grid">
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </div>
+              <h3>آرامش واقعی</h3>
+              <p>دلت همیشه آروم باشه و شبا بدون هیچ نگرانی و فکر اضافه‌ای خوابت ببره.</p>
+            </div>
+
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+              </div>
+              <h3>موفقیت در مسیرت</h3>
+              <p>تو هر کاری که براش تلاش می‌کنی بدرخشی و نتیجه زحماتت رو دقیقاً همون‌طور که لایقشی ببینی.</p>
+            </div>
+
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </div>
+              <h3>لبخندهای از ته دل</h3>
+              <p>دلیل‌های کوچیک و بزرگ زیادی تو زندگیت باشه که باعث بشن واقعاً از ته دل بخندی.</p>
+            </div>
+
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+              </div>
+              <h3>رسیدن به رویاها</h3>
+              <p>همه اون آرزوهایی که توی سرت داری و براشون زحمت می‌کشی، یکی‌یکی رنگ واقعیت بگیرن.</p>
+            </div>
+
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <h3>سلامتی و خوشحالی</h3>
+              <p>همیشه تنت سالم و دلت گرم باشه و خودت اولویت اول خودت باشی.</p>
+            </div>
+
+            <div class="wish-item glass-card">
+              <div class="wish-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"/>
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+              </div>
+              <h3>بهترین اتفاقات زندگی</h3>
+              <p>روزهای پیش روت پر از خبرهای خوب، آدم‌های درست و لحظه‌های به‌یادماندنی باشه.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش پنجم: چیزی که هنوز در قلبم هست -->
+      <section id="heart" class="section heart-section reveal">
+        <div class="container">
+          <div class="heart-message-box">
+            <span class="section-badge">صادقانه و بدون عجله</span>
+            <h2 class="section-title">چیزی که هنوز در قلبم هست</h2>
+            <blockquote class="heart-quote">
+              «من هنوز دوست دارم کنار تو لحظات قشنگی بسازم. دوست دارم اگر تو هم بخوای،
+              دوباره برای بهتر شدن رابطه‌مون تلاش کنیم. نه از روی اجبار، نه با عجله؛
+              فقط چون هنوز بودنت برام ارزشمنده و دلم می‌خواد حال خوبمون رو دوباره تجربه کنیم.»
+            </blockquote>
+            <p class="heart-subnote">
+              هر تصمیمی که بگیری و هر احساسی که داشته باشی، برام کاملاً محترمه.
+              من اینجا هستم، با احترام به فضای تو و به زمان.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش ششم: پایان‌بندی -->
+      <footer id="ending" class="section ending-section reveal">
+        <div class="container ending-container">
+          <button
+            type="button"
+            id="ending-heart-btn"
+            class="glowing-heart-btn"
+            aria-label="لمس قلب پایانی"
+            title="لمس کن"
+          >
+            <div class="heart-glow" aria-hidden="true"></div>
+            <svg class="beating-heart" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path d="M32 56C32 56 10 42 10 24.5C10 16.5 16.5 10 24.5 10C28.8 10 31.3 12.2 32 14.5C32.7 12.2 35.2 10 39.5 10C47.5 10 54 16.5 54 24.5C54 42 32 56 32 56Z"/>
+            </svg>
+          </button>
+
+          <p id="ending-whisper" class="ending-whisper" aria-live="polite"></p>
+
+          <p class="ending-message">
+            پیشاپیش به بهونه تولدت، دالیای عزیزم.<br />
+            امیدوارم امسال زندگی باهات مهربون‌تر باشه و لبخندت هیچ‌وقت کم‌رنگ نشه.<br />
+            ممنونم که هستی. ❤️
+          </p>
+
+          <button type="button" id="back-to-top" class="btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M6 11l6-6 6 6"/>
+            </svg>
+            <span>بازگشت به بالا</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CORRECT_CODE = "271085";
+      const HERO_MESSAGE = "به بهونه تولدت، قشنگ‌ترین اتفاق زندگی من ❤️";
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      /* =====================================================================
+         آرشیو نامه‌ها — هر روز یا هر هفته نامه جدید را همین‌جا به انتهای لیست اضافه کن.
+         سایت به‌طور خودکار جدیدترین نامه را اول نمایش می‌دهد و دکمه نامه‌های قبلی را می‌سازد.
+         ===================================================================== */
+      const LETTERS = [
+        {
+          id: 1,
+          label: "نامه اول",
+          date: "۸ دی ۱۴۰۵",
+          greeting: "دالیای عزیزم، سلام.",
+          paragraphs: [
+            "می‌دونم امروز روز تولدت نیست، اما به بهونه نزدیک شدن به تولدت دلم خواست به‌جای اینکه فقط منتظر یه روز خاص بمونم و یه تبریک کوتاه بفرستم، از همین الان برات بنویسم؛ چند خط ساده و صادقانه، بدون تعارف و بدون عجله.",
+            "وقتی به گذشته و روزهایی که کنار هم داشتیم برمی‌گردم، چیزی که بیشتر از همه برام پررنگ می‌مونه، ارزش واقعی اون لحظه‌هاست. از گفتگوها و خنده‌های بی‌تکلفمون گرفته تا آرامشی که کنار تو تجربه کردم. بابت همه اون روزها و بابت حضورت توی زندگی‌ام از ته دل ازت ممنونم. این خاطره‌ها برای من فقط چند اتفاق قدیمی نیستن؛ بخشی از زندگی‌ام هستن که همیشه با احترام و حس خوب بهشون فکر می‌کنم.",
+            "نمی‌خوام وانمود کنم فاصله‌ای بینمون نیفتاده یا همه‌چیز همیشه بی‌نقص بوده. می‌دونم شاید وقتایی نتونستم احساسم رو اون‌طور که باید نشون بدم، و نسبت به لحظه‌هایی که باعث دلخوری یا ناراحتیت شدم هم بی‌تفاوت نیستم. با این حال، یه واقعیت رو نمی‌خوام پنهان کنم: بعضی آدم‌ها و بعضی احساس‌ها با گذشت زمان و تغییر شرایط به‌سادگی از بین نمی‌رن. تو هنوزم برای من آدم خاصی هستی و حسی که بهت دارم همچنان واقعیه.",
+            "این نامه رو ننوشتم که انتظاری ازت داشته باشم یا برات فشاری ایجاد کنم. فقط با صداقت می‌گم که اگر روزی هر دو بخوایم، خیلی دوست دارم فرصت دوباره‌ای برای شناخت بهتر هم، درک متقابل و ساختن لحظه‌های آروم‌تر، سالم‌تر و خاطره‌های جدید کنار هم داشته باشیم؛ بدون عجله و با احترام کامل به انتخاب و احساس تو.",
+            "اما مستقل از اینکه مسیر رابطه ما در آینده به کجا بره، واقعاً خوشحالم که توی این دنیا به دنیا اومدی و فرصت شناختنت رو داشتم. برات سالی پر از آرامش و حال خوب آرزو می‌کنم. امیدوارم به تمام خواسته‌هایی که تو دلت داری برسی و همیشه دلیل‌های واقعی برای لبخند زدن داشته باشی."
+          ],
+          signature: "با تمام احساسی که هنوز برام ارزشمنده..."
+        }
+        /*
+        --- نمونه برای اضافه کردن نامه بعدی (کافیست این بخش را از حالت کامنت خارج کنی) ---
+        ,
+        {
+          id: 2,
+          label: "نامه دوم",
+          date: "۱۵ دی ۱۴۰۵",
+          greeting: "دالیای عزیزم، سلام.",
+          paragraphs: [
+            "پاراگراف اول نامه جدیدت...",
+            "پاراگراف دوم نامه جدیدت..."
+          ],
+          signature: "با تمام احساسی که هنوز برام ارزشمنده..."
+        }
+        */
+      ];
+
+      /* مجموعه ۳۱ پیام روزانه به بهونه تولدش */
+      const DAILY_MESSAGES = [
+        "به بهونه نزدیک شدن به تولدت یادت باشه که حضورت توی این دنیا، برای من یکی از قشنگ‌ترین اتفاق‌های زندگیه.",
+        "شاید هر روز به زبون نیارم، اما تو برام اون‌قدر مهمی که حال خوب و لبخندت همیشه جزء آرزوهای روزانه‌مه.",
+        "به بهونه سال جدید عمرت: یادت نره که خودِ واقعی تو، بدون هیچ تغییر و تظاهری، بی‌اندازه ارزشمند و دوست‌داشتنیه.",
+        "امروز فقط می‌خواستم بهت یادآوری کنم که جایت توی قلب و فکر من هنوز همون‌قدر خاص و دست‌نخورده‌ست.",
+        "از روزی که شناختمت، خیلی چیزها تو نگاه من به زندگی قشنگ‌تر شد؛ ممنونم که هستی و به دنیا اومدی.",
+        "اگه امروز روزت یکم شلوغ یا خسته‌کننده بود، بدون یه نفر هست که از ته دل برایت آرامش و حال خوب می‌خواد.",
+        "تو از اون آدم‌هایی هستی که حتی فکر کردن به خنده‌هاشون، وسط یه روز معمولی هم حال آدم رو بهتر می‌کنه.",
+        "اهمیت تو برای من به روزهای خاص و مناسبت‌ها محدود نمی‌شه؛ تو هر روز برام همون‌قدر عزیزی.",
+        "خوشحالم که توی این دنیا، توی همین زمان، مسیر زندگی من به تو خورد؛ این یکی از بهترین شانس‌های عمرم بود.",
+        "امروز هم برات آرزو می‌کنم دلت قرص باشه، لبخندت واقعی باشه و هیچ‌چیز آرامشت رو به هم نزنه.",
+        "یه وقتایی آدم قدر بعضی حضورها رو عمیق‌تر می‌فهمه؛ حضور تو توی زندگی من از همون ارزشمندهای واقعی‌یه.",
+        "نزدیک شدن به تولدت بهانه‌ای بود برای ساختن این صفحه، اما واقعیت اینه که هر روز دلیل تازه‌ای برای قدردانی از بودنت دارم.",
+        "مهربونی و صداقتی که توی وجودت هست چیزی نیست که به‌راحتی پیدا بشه؛ همیشه قدر خودت رو بدون.",
+        "برای من مهمی؛ نه فقط وقتی همه چیز عالیه، حتی توی سکوت، فاصله و روزهای سخت هم ارزشت سر جاشه.",
+        "امیدوارم امروز یه اتفاق کوچیک اما شیرین برات بیفته که باعث بشه از ته دل لبخند بزنی.",
+        "حس خوبی که از بودن کنارت داشتم، هنوزم یکی از روشن‌ترین بخش‌های حافظه و قلب منه.",
+        "تو لایق بهترین رفتارها، عمیق‌ترین احترام‌ها و آروم‌ترین روزهای این دنیایی؛ هیچ‌وقت کمتر از این قبول نکن.",
+        "اگه یه روز شک کردی چقدر برام مهمی، برگرد همین خط رو بخون: خیلی بیشتر از چیزی که توی کلمه‌ها جا بشه.",
+        "سال جدید زندگیت نزدیکه؛ امیدوارم هر روزش برات پر از رشد، امنیت خاطر و خبرهای قشنگ باشه.",
+        "بودن تو همیشه به روزهای من معنی و رنگ متفاوتی داده؛ چیزی که با هیچ چیز دیگه‌ای قابل جایگزین نیست.",
+        "امروز یادآوری می‌کنم که بابت تمام لحظات قشنگی که با هم ساختیم، هنوز از ته قلبم ممنونم.",
+        "مراقب خودت و دلت باش؛ چون برای من هیچ چیزی به اندازه سلامت و آرامش تو ارزشمند نیست.",
+        "تفاوت تو با بقیه تو چیزهای عجیب و غریب نیست؛ تو همون سادگی، گرما و حضور واقعی‌ته که دلم رو برده.",
+        "حتی وقتی حرفی بینمون نیست، احترامی که برات قائلم و علاقه‌ای که تو دلم هست کم‌رنگ نشده.",
+        "به افتخار به دنیا اومدنت: برات یه دنیا انرژی خوب، مسیر هموار و دلِ آروم آرزو می‌کنم.",
+        "هر وقت به آینده فکر می‌کنم، هنوزم قشنگ‌ترین تصویرها اون‌هایی هستن که تو توشون لبخند می‌زنی.",
+        "شاید کامل‌ترین آدم دنیا نباشم، اما احساسی که به تو دارم و ارزشی که برات قائلم کاملاً واقعی و خالصه.",
+        "یادت باشه تو خیلی قوی‌تر، باهوش‌تر و دوست‌داشتنی‌تر از اون چیزی هستی که بعضی روزهای سخت بهت نشون می‌دن.",
+        "به مناسبت بودنت: ممنونم که به من یاد دادی یه نفر چطور می‌تونه این‌قدر عمیق برای آدم مهم باشه.",
+        "امیدوارم امروزت سبک، آروم و پر از حس‌های خوب بگذره؛ دقیقاً همون‌طوری که لایقشی.",
+        "تا هر وقتی که این صفحه باز بشه، حرف من همونه: خوشحالم که به دنیا اومدی و هنوزم برام خیلی مهمی."
+      ];
+
+      const ENDING_WHISPERS = [
+        "ممنونم که تا اینجا خوندی، دالیا ❤️",
+        "همیشه برام ارزشمندی، هر روز بیشتر از دیروز.",
+        "امیدوارم این چند دقیقه یه لبخند کوچیک آورده باشه رو لبت.",
+        "مراقب قلب مهربونت باش، عزیزترینم."
+      ];
+
+      // عناصر DOM
+      const lockScreen = document.getElementById("lock-screen");
+      const mainContent = document.getElementById("main-content");
+      const loginForm = document.getElementById("login-form");
+      const passcodeInput = document.getElementById("passcode");
+      const toggleVisBtn = document.getElementById("toggle-visibility");
+      const iconEyeOpen = document.getElementById("icon-eye-open");
+      const iconEyeClosed = document.getElementById("icon-eye-closed");
+      const errorMessage = document.getElementById("error-message");
+      const lockCard = document.querySelector(".lock-card");
+
+      const scrollProgressEl = document.getElementById("scroll-progress");
+      const floatingNav = document.getElementById("floating-nav");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const typedHeroTitle = document.getElementById("typed-hero-title");
+      const backToTopBtn = document.getElementById("back-to-top");
+
+      const dailyDateEl = document.getElementById("daily-date");
+      const dailyStatusEl = document.getElementById("daily-status");
+      const dailyMessageEl = document.getElementById("daily-message");
+      const nextDailyBtn = document.getElementById("next-daily-btn");
+      const todayDailyBtn = document.getElementById("today-daily-btn");
+
+      const letterTabsEl = document.getElementById("letter-tabs");
+      const envelopeCoverEl = document.getElementById("envelope-cover");
+      const envelopeTitleEl = document.getElementById("envelope-title");
+      const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+      const openEnvelopeSeal = document.getElementById("open-envelope-seal");
+      const letterPaperEl = document.getElementById("letter-paper");
+      const letterLabelEl = document.getElementById("letter-label");
+      const letterDateEl = document.getElementById("letter-date");
+      const letterGreetingEl = document.getElementById("letter-greeting");
+      const letterBodyEl = document.getElementById("letter-body");
+      const letterSignatureEl = document.getElementById("letter-signature");
+
+      const cardsProgressEl = document.getElementById("cards-progress");
+      const cardsCompleteNoteEl = document.getElementById("cards-complete-note");
+      const endingHeartBtn = document.getElementById("ending-heart-btn");
+      const endingWhisperEl = document.getElementById("ending-whisper");
+
+      /* فوکوس خودکار روی ورودی رمز فقط در دسکتاپ/لپ‌تاپ (نه موبایل) */
+      if (isDesktopPointer) {
+        setTimeout(() => passcodeInput.focus(), 300);
+      }
+
+      /* تبدیل اعداد فارسی/عربی به انگلیسی */
+      function normalizeDigits(str) {
+        return str
+          .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+          .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+      }
+
+      /* پاک شدن پیام خطا هنگام تایپ مجدد */
+      passcodeInput.addEventListener("input", () => {
+        if (errorMessage.textContent) {
+          errorMessage.textContent = "";
+        }
+      });
+
+      /* 1. نمایش / مخفی کردن رمز عبور */
+      toggleVisBtn.addEventListener("click", () => {
+        const isPassword = passcodeInput.type === "password";
+        passcodeInput.type = isPassword ? "text" : "password";
+        iconEyeOpen.classList.toggle("hidden", isPassword);
+        iconEyeClosed.classList.toggle("hidden", !isPassword);
+        toggleVisBtn.setAttribute("aria-pressed", String(isPassword));
+        toggleVisBtn.setAttribute("aria-label", isPassword ? "مخفی کردن رمز" : "نمایش رمز");
+        passcodeInput.focus();
+      });
+
+      /* 2. بررسی رمز عبور و ورود نرم با Confetti */
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const entered = normalizeDigits(passcodeInput.value.trim());
+
+        if (entered === CORRECT_CODE) {
+          errorMessage.textContent = "";
+          passcodeInput.blur();
+          unlockExperience();
+        } else {
+          errorMessage.textContent = "این رمز درست نیست... یه لحظه به اون تاریخ قشنگ فکر کن و دوباره امتحان کن.";
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth;
+          lockCard.classList.add("shake");
+          passcodeInput.select();
+        }
+      });
+
+      function unlockExperience() {
+        lockScreen.classList.add("unlocking");
+        if (!prefersReducedMotion) {
+          launchConfetti();
+        }
+
+        setTimeout(() => {
+          lockScreen.classList.add("hidden");
+          mainContent.classList.remove("hidden");
+          mainContent.setAttribute("aria-hidden", "false");
+          window.scrollTo(0, 0);
+
+          requestAnimationFrame(() => {
+            mainContent.classList.add("visible");
+            document.getElementById("hero").classList.add("in-view");
+            initDailyMessage();
+            initLetters();
+            startTypingHero();
+            observeSections();
+            setupScrollUX();
+          });
+        }, 650);
+      }
+
+      /* 3. نوار پیشرفت مطالعه و منوی شناور فعال */
+      function setupScrollUX() {
+        const trackedIds = ["daily-note", "letter", "secrets", "wishes", "heart"];
+        const trackedSections = trackedIds
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        function onScroll() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          scrollProgressEl.style.width = `${percent}%`;
+
+          const heroHeight = document.getElementById("hero").offsetHeight || 500;
+          floatingNav.classList.toggle("show", scrollTop > heroHeight * 0.55);
+
+          let currentId = "";
+          const offset = window.innerHeight * 0.35;
+          trackedSections.forEach((sec) => {
+            if (scrollTop + offset >= sec.offsetTop) {
+              currentId = sec.id;
+            }
+          });
+
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.dataset.section === currentId);
+          });
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* 4. پاکت مُهر مومی و آرشیو نامه‌ها */
+      let activeLetterIndex = LETTERS.length - 1;
+      let isEnvelopeOpened = false;
+
+      function renderLetterContent(letter) {
+        letterLabelEl.textContent = letter.label;
+        letterDateEl.textContent = letter.date;
+        letterGreetingEl.textContent = letter.greeting;
+        letterBodyEl.innerHTML = "";
+        letter.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          letterBodyEl.appendChild(p);
+        });
+        letterSignatureEl.textContent = letter.signature;
+      }
+
+      function openEnvelope() {
+        if (isEnvelopeOpened) return;
+        isEnvelopeOpened = true;
+
+        if (prefersReducedMotion) {
+          envelopeCoverEl.classList.add("hidden");
+          letterPaperEl.classList.remove("hidden");
+          return;
+        }
+
+        envelopeCoverEl.classList.add("opening");
+        setTimeout(() => {
+          envelopeCoverEl.classList.add("hidden");
+          letterPaperEl.classList.remove("hidden");
+          letterPaperEl.classList.add("unfolding");
+        }, 320);
+      }
+
+      openEnvelopeBtn.addEventListener("click", openEnvelope);
+      openEnvelopeSeal.addEventListener("click", openEnvelope);
+
+      function selectLetter(index, animate = true) {
+        activeLetterIndex = index;
+        const buttons = letterTabsEl.querySelectorAll(".letter-tab");
+        buttons.forEach((btn, idx) => {
+          const isActive = idx === index;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+
+        envelopeTitleEl.textContent = `${LETTERS[index].label} · ${LETTERS[index].date}`;
+
+        if (!isEnvelopeOpened) {
+          renderLetterContent(LETTERS[index]);
+          if (animate) openEnvelope();
+          return;
+        }
+
+        if (!animate || prefersReducedMotion) {
+          renderLetterContent(LETTERS[index]);
+          return;
+        }
+
+        letterPaperEl.classList.add("switching");
+        setTimeout(() => {
+          renderLetterContent(LETTERS[index]);
+          letterPaperEl.classList.remove("switching");
+        }, 200);
+      }
+
+      function initLetters() {
+        letterTabsEl.innerHTML = "";
+
+        LETTERS.forEach((letter, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "letter-tab";
+          btn.setAttribute("role", "tab");
+          btn.textContent = `${letter.label} · ${letter.date}`;
+          btn.addEventListener("click", () => {
+            if (idx !== activeLetterIndex || !isEnvelopeOpened) {
+              selectLetter(idx, true);
+            }
+          });
+          letterTabsEl.appendChild(btn);
+        });
+
+        const upcoming = document.createElement("span");
+        upcoming.className = "letter-upcoming-pill";
+        upcoming.textContent = "نامه‌های بعدی در راه‌اند...";
+        letterTabsEl.appendChild(upcoming);
+
+        selectLetter(LETTERS.length - 1, false);
+      }
+
+      /* 5. سیستم پیام روزانه بر اساس تاریخ روز (شمسی) */
+      let todayIndex = 0;
+      let currentDailyIndex = 0;
+
+      function getDayOfYear(date) {
+        const start = new Date(date.getFullYear(), 0, 0);
+        const diff = date - start + (start.getTimezoneOffset() - date.getTimezoneOffset()) * 60000;
+        return Math.floor(diff / 86400000);
+      }
+
+      function formatPersianDate(date) {
+        try {
+          return new Intl.DateTimeFormat("fa-IR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(date);
+        } catch (err) {
+          return "۸ دی ۱۴۰۵";
+        }
+      }
+
+      function renderDailyMessage(index, isToday) {
+        dailyMessageEl.classList.add("switching");
+        setTimeout(() => {
+          dailyMessageEl.textContent = `«${DAILY_MESSAGES[index]}»`;
+          dailyStatusEl.textContent = isToday
+            ? "پیام امروز"
+            : `یادآوری شماره ${(index + 1).toLocaleString("fa-IR")}`;
+          todayDailyBtn.classList.toggle("hidden", isToday);
+          dailyMessageEl.classList.remove("switching");
+        }, prefersReducedMotion ? 0 : 200);
+      }
+
+      function initDailyMessage() {
+        const now = new Date();
+        const total = DAILY_MESSAGES.length;
+        dailyDateEl.textContent = formatPersianDate(now);
+        todayIndex = (((getDayOfYear(now) - 1) % total) + total) % total;
+        currentDailyIndex = todayIndex;
+        dailyMessageEl.textContent = `«${DAILY_MESSAGES[todayIndex]}»`;
+        dailyStatusEl.textContent = "پیام امروز";
+        todayDailyBtn.classList.add("hidden");
+      }
+
+      nextDailyBtn.addEventListener("click", () => {
+        currentDailyIndex = (currentDailyIndex + 1) % DAILY_MESSAGES.length;
+        renderDailyMessage(currentDailyIndex, currentDailyIndex === todayIndex);
+      });
+
+      todayDailyBtn.addEventListener("click", () => {
+        currentDailyIndex = todayIndex;
+        renderDailyMessage(todayIndex, true);
+      });
+
+      /* 6. افکت تایپ شدن عنوان خوش‌آمدگویی */
+      function startTypingHero() {
+        typedHeroTitle.textContent = "";
+        if (prefersReducedMotion) {
+          typedHeroTitle.textContent = HERO_MESSAGE;
+          return;
+        }
+
+        const chars = Array.from(HERO_MESSAGE);
+        let index = 0;
+
+        function typeNext() {
+          if (index < chars.length) {
+            typedHeroTitle.textContent += chars[index];
+            index += 1;
+            setTimeout(typeNext, 70);
+          }
+        }
+        typeNext();
+      }
+
+      /* 7. انیمیشن ورود بخش‌ها هنگام اسکرول */
+      function observeSections() {
+        const sections = document.querySelectorAll(".reveal");
+
+        if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+          sections.forEach((sec) => sec.classList.add("in-view"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      /* 8. کارت‌های تعاملی + شمارنده کارت‌های خوانده‌شده */
+      const flipCards = document.querySelectorAll(".flip-card");
+      const seenCards = new Set();
+
+      flipCards.forEach((card) => {
+        const toggleCard = () => {
+          const isFlipped = card.classList.toggle("flipped");
+          card.setAttribute("aria-expanded", String(isFlipped));
+
+          if (isFlipped) {
+            const id = card.dataset.cardId;
+            if (!seenCards.has(id)) {
+              seenCards.add(id);
+              card.classList.add("seen");
+              cardsProgressEl.textContent = `${seenCards.size.toLocaleString("fa-IR")} از ${flipCards.length.toLocaleString("fa-IR")} کارت خونده شده`;
+              if (seenCards.size === flipCards.length) {
+                cardsCompleteNoteEl.classList.remove("hidden");
+              }
+            }
+          }
+        };
+
+        card.addEventListener("click", toggleCard);
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      /* 9. قلب تعاملی پایان‌بندی */
+      let whisperIndex = 0;
+      endingHeartBtn.addEventListener("click", () => {
+        endingWhisperEl.textContent = ENDING_WHISPERS[whisperIndex % ENDING_WHISPERS.length];
+        whisperIndex += 1;
+        endingWhisperEl.classList.add("show");
+
+        if (!prefersReducedMotion) {
+          for (let i = 0; i < 6; i += 1) {
+            setTimeout(() => spawnHeart(0, 35 + Math.random() * 30), i * 110);
+          }
+        }
+      });
+
+      /* 10. دکمه بازگشت به بالا */
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      });
+
+      /* 11. هاله نور دنبال‌کننده ماوس (فقط روی لپ‌تاپ/دسکتاپ) */
+      if (isDesktopPointer && !prefersReducedMotion) {
+        const cursorGlow = document.getElementById("cursor-glow");
+        let rafId = null;
+        let mouseX = -999;
+        let mouseY = -999;
+
+        window.addEventListener("mousemove", (event) => {
+          mouseX = event.clientX - 220;
+          mouseY = event.clientY - 220;
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              cursorGlow.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+              rafId = null;
+            });
+          }
+        }, { passive: true });
+      }
+
+      /* 12. ذرات نورانی ظریف با پشتیبانی High-DPI (شارپ روی ویندوز و موبایل) */
+      const ambientCanvas = document.getElementById("ambient-canvas");
+      const ambientCtx = ambientCanvas.getContext("2d");
+      let particles = [];
+      let lastViewportWidth = window.innerWidth;
+
+      function resizeAmbient() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ambientCanvas.width = Math.floor(window.innerWidth * dpr);
+        ambientCanvas.height = Math.floor(window.innerHeight * dpr);
+        ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        const isMobile = window.innerWidth < 640;
+        const count = isMobile ? 22 : Math.min(46, Math.floor(window.innerWidth / 30));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.7 + 0.6,
+          vy: Math.random() * 0.24 + 0.08,
+          alpha: Math.random() * 0.5 + 0.15,
+          twinkle: Math.random() * 0.014 + 0.005,
+        }));
+      }
+
+      function animateAmbient() {
+        ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        particles.forEach((p) => {
+          p.y -= p.vy;
+          p.alpha += p.twinkle;
+          if (p.alpha > 0.7 || p.alpha < 0.1) p.twinkle *= -1;
+          if (p.y < -10) {
+            p.y = window.innerHeight + 10;
+            p.x = Math.random() * window.innerWidth;
+          }
+
+          ambientCtx.beginPath();
+          ambientCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ambientCtx.fillStyle = `rgba(232, 207, 160, ${p.alpha.toFixed(2)})`;
+          ambientCtx.fill();
+        });
+
+        requestAnimationFrame(animateAmbient);
+      }
+
+      if (!prefersReducedMotion) {
+        resizeAmbient();
+        initParticles();
+        animateAmbient();
+
+        let resizeTimer;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            resizeAmbient();
+            /* جلوگیری از ریست شدن ذرات هنگام بالا/پایین رفتن نوار آدرس موبایل */
+            if (Math.abs(window.innerWidth - lastViewportWidth) > 40) {
+              lastViewportWidth = window.innerWidth;
+              initParticles();
+            }
+          }, 150);
+        });
+      }
+
+      /* 13. قلب‌های شناور SVG (یکدست و زیبا روی ویندوز، اندروید و iOS) */
+      const heartsContainer = document.getElementById("floating-hearts");
+      const HEART_COLORS = ["#c98591", "#f3cdd5", "#e8cfa0"];
+      const HEART_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-7.5-10.5C4.5 7.2 7 4.5 10.2 4.5c1.8 0 3.1.9 3.8 2.1.7-1.2 2-2.1 3.8-2.1 3.2 0 5.7 2.7 5.7 6C23.5 16.3 16 21 16 21h-4z" transform="translate(-2, 0)"/></svg>`;
+
+      function spawnHeart(initialOffset = 0, customLeft = null) {
+        if (prefersReducedMotion) return;
+
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.innerHTML = HEART_SVG;
+
+        const size = Math.random() * 11 + 12;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.left = `${customLeft !== null ? customLeft : Math.random() * 90 + 5}%`;
+        heart.style.color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+        heart.style.setProperty("--drift", `${(Math.random() - 0.5) * 70}px`);
+
+        const duration = Math.random() * 6 + 9;
+        heart.style.animationDuration = `${duration}s`;
+
+        let remaining = duration;
+        if (initialOffset > 0) {
+          const delay = Math.min(initialOffset, duration - 1);
+          heart.style.animationDelay = `-${delay}s`;
+          remaining = duration - delay;
+        }
+
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), remaining * 1000 + 100);
+      }
+
+      if (!prefersReducedMotion) {
+        [1.5, 4, 6.5, 9].forEach((offset) => spawnHeart(offset));
+
+        setInterval(() => {
+          if (!document.hidden) spawnHeart(0);
+        }, 2200);
+      }
+
+      /* 14. افکت Confetti شارپ با High-DPI هنگام ورود موفق */
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#e8cfa0", "#f3cdd5", "#c98591", "#fbf5ee", "#a13c57"];
+        const total = w < 640 ? 75 : 115;
+        const pieces = Array.from({ length: total }, () => ({
+          x: w / 2 + (Math.random() - 0.5) * Math.min(180, w * 0.4),
+          y: h / 2 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -(Math.random() * 10 + 4),
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 10,
+          opacity: 1,
+        }));
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          let active = 0;
+
+          pieces.forEach((p) => {
+            if (p.opacity <= 0) return;
+            active += 1;
+
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.22;
+            p.rotation += p.vr;
+            p.opacity -= 0.008;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          });
+
+          if (active > 0) {
+            requestAnimationFrame(draw);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+          }
+        }
+
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
